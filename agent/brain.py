@@ -15,7 +15,7 @@ client = AsyncAnthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
 def cargar_config_prompts() -> dict:
     """Lee toda la configuración desde config/prompts.yaml."""
     try:
-        with open("config/prompts.yaml", "r", encoding="utf-8") as f:
+        with open("config/prompts.yaml", "r", encoding="utf-8", errors="replace") as f:
             return yaml.safe_load(f) or {}
     except FileNotFoundError:
         logger.error("config/prompts.yaml no encontrado")
